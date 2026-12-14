@@ -29,9 +29,16 @@
     const country=({"Asia/Colombo":"Sri Lanka","Asia/Singapore":"Singapore","Asia/Kuala_Lumpur":"Malaysia","Asia/Dubai":"United Arab Emirates","Europe/London":"United Kingdom","America/New_York":"United States of America","America/Toronto":"Canada","Australia/Sydney":"Australia"})[timeZone]??"India";
     return [label,lat,lon,timeZone,country];
   });
-  const cityKey=([label,,,,country])=>label.split(",")[0].toLowerCase()+"|"+country;
-  const localKeys=new Set(shippedCities.map(cityKey));
-  const allCities=[...shippedCities,...JadagamCities.filter(city=>!localKeys.has(cityKey(city)))];
+  const placeKey=value=>value.normalize("NFKC").toLowerCase()
+    .replace(/[\u00c0-\u024f]/g,character=>character.normalize("NFD").replace(/\p{M}/gu,""))
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu," ").trim();
+  const cityKey=([label,,,,country])=>placeKey(label.split(",")[0])+"|"+country;
+  const tamilNaduCities=globalThis.JadagamTamilNadu.map(([label,lat,lon,aliases])=>[label,lat,lon,india,"India",aliases]);
+  const tamilNaduKeys=new Set(tamilNaduCities.map(cityKey));
+  const localKeys=new Set([...shippedCities,...tamilNaduCities].map(cityKey));
+  const allCities=[...tamilNaduCities,...shippedCities.filter(city=>!tamilNaduKeys.has(cityKey(city))),
+    ...JadagamCities.filter(city=>!localKeys.has(cityKey(city)))];
+  const placeNames=new Map(allCities.map(city=>[city,[city[0].split(",")[0],city[0],...(city[5]??[])].map(placeKey)]));
   const countries=[...new Set(allCities.map(city=>city[4]))].sort();
   const placeInput=field("place"), cityMenu=byId("birth-cities"), placeStatus=byId("place-status");
   const pad=n=>String(n).padStart(2,"0");
@@ -177,11 +184,17 @@
     closeCities();
   }
   function showCities() {
-    const q=placeInput.value.trim().toLowerCase(), country=field("country").value;
+    const q=placeKey(placeInput.value), country=field("country").value;
     const inCountry=city=>!country||city[4]===country;
-    const name=city=>city[0].split(",")[0].toLowerCase();
-    visibleCities=allCities.filter(city=>inCountry(city)&&name(city).startsWith(q)).slice(0,9);
-    if(q&&visibleCities.length<9) visibleCities.push(...allCities.filter(city=>inCountry(city)&&!name(city).startsWith(q)&&city[0].toLowerCase().includes(q)).slice(0,9-visibleCities.length));
+    const ranked=[[],[],[]];
+    for(const city of allCities) {
+      if(!inCountry(city)) continue;
+      const names=placeNames.get(city);
+      const rank=names.includes(q)?0:names.some(name=>name.startsWith(q))?1:
+        q.split(" ").every(word=>names.some(name=>name.includes(word)))?2:-1;
+      if(rank>=0&&ranked[rank].length<9) ranked[rank].push(city);
+    }
+    visibleCities=ranked.flat().slice(0,9);
     activeCity=-1;
     placeInput.removeAttribute("aria-activedescendant");
     cityMenu.replaceChildren(...visibleCities.map((city,index)=>{
@@ -428,9 +441,9 @@
       let place=field("place").value.trim();
       if (!person||!place) throw new Error("Enter a name and birthplace.");
       if(!selectedCity&&!field("lat").value&&!field("lon").value) {
-        const country=field("country").value, q=place.toLowerCase();
+        const country=field("country").value, q=placeKey(place);
         const matches=allCities.filter(city=>(!country||country===city[4])&&
-          [city[0],city[0].split(",")[0]].some(value=>value.toLowerCase()===q));
+          placeNames.get(city).includes(q));
         if(matches.length===1) {
           selectCity(matches[0]);
           place=matches[0][0];
