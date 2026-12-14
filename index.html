@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Generate a Vedic birth chart and Vimshottari dasha report in English, Tamil or Malayalam.">
+  <title>Jadagam — Vedic Birth Chart</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="astronomy.js"></script>
+  <script defer src="cities.js"></script>
+  <script defer src="calc.js"></script>
+  <script defer src="analysis.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span><span>Jadagam</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#calculator">Calculator</a><a href="#report">Report</a><a href="#guide">Guide</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="home" class="site-page">
+      <section class="site-hero" aria-labelledby="home-title">
+        <img class="hero-photo" src="thanjavur.jpg" alt="" fetchpriority="high">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="hero-tamil" lang="ta">திருக்கணித ஜாதகம்</p>
+          <h1 id="home-title" tabindex="-1">Your South Indian<br>birth chart</h1>
+          <p>Generate your Rasi and Navamsa kattams, read your Dasha periods, and explore traditional timing windows based on your birth details.</p>
+          <div class="hero-actions"><a class="site-button" href="#calculator">Create my Jathagam</a><button class="site-button secondary" id="home-sample" type="button">View a sample report</button></div>
+        </div>
+        <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple,_Thanjavur_at_sunset.jpg">Thanjavur · SuryaGeo92</a>
+      </section>
+      <section class="home-features" aria-labelledby="feature-title">
+        <h2 id="feature-title">Inside your Jathagam</h2>
+        <div class="feature-grid">
+          <article><span class="feature-icon" aria-hidden="true">▦</span><h3>Birth charts</h3><p>See your Lagna, Rasi, Nakshatra, and planetary placements in the traditional South Indian grid, with all 16 divisional charts.</p></article>
+          <article><span class="feature-icon" aria-hidden="true">☾</span><h3>Dasha and Panchangam</h3><p>Read your birth Panchangam and expand the Vimshottari Dasha table to see Bhukti and Pratyantardasha dates.</p></article>
+          <article><span class="feature-icon" aria-hidden="true">✧</span><h3>Timing and analysis</h3><p>Explore traditional windows for marriage, study, work, and travel, with the chart placements or Panchangam factors behind them.</p></article>
+        </div>
+      </section>
+    </div>
+    <section class="entry" id="entry">
+      <div class="intro">
+        <div class="arch">
+          <div class="kolam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>✦</span></div>
+          <p class="intro-script" id="intro-script" lang="ta">ஜாதகக் கட்டம்</p>
+          <h1 id="hero-title">South Indian Jathagam</h1>
+          <div class="flourish" aria-hidden="true"><span>◆</span></div>
+          <p class="intro-copy" id="hero-copy">Enter your birth details to calculate your Rasi, Nakshatra, planetary positions and Vimshottari Dasha.</p>
+        </div>
+      </div>
+      <form class="card form" id="birth" dir="ltr">
+        <div class="form-header"><h2 id="form-title">Birth details</h2><button type="button" class="text-button" id="example">Try a sample</button></div>
+        <div class="fields">
+          <label><span data-label="name">Full name</span><input name="person" maxlength="100" required autocomplete="off" placeholder="Enter name"></label>
+          <label><span data-label="gender">Gender (optional)</span><select name="gender"><option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></label>
+          <fieldset class="wide control-group">
+            <legend data-label="date">Birth date</legend>
+            <div class="dropdowns"><select name="day" id="birth-day" aria-label="Day" required></select><select name="month" id="birth-month" aria-label="Month" required></select><select name="year" id="birth-year" aria-label="Year" required></select></div>
+          </fieldset>
+          <fieldset class="wide control-group">
+            <legend data-label="time">Birth time (local)</legend>
+            <div class="dropdowns"><select name="hour" id="birth-hour" aria-label="Hour" required></select><select name="minute" id="birth-minute" aria-label="Minute" required></select><select name="period" id="birth-period" aria-label="AM or PM" required></select></div>
+          </fieldset>
+          <div class="wide fields place-fields">
+            <label><span id="country-label">Country</span><select id="birth-country" name="country"></select></label>
+            <div class="place-picker">
+              <label for="birth-place"><span data-label="place">Birthplace</span></label>
+              <input name="place" id="birth-place" required autocomplete="off" maxlength="150" placeholder="Search for a city" aria-describedby="place-help" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="birth-cities">
+              <div class="suggestions" id="birth-cities" role="listbox" aria-label="City suggestions" hidden></div>
+            </div>
+            <small class="wide" id="place-help">Select a matching city, or enter its coordinates below.</small>
+            <div class="wide location-confirm" id="place-status" aria-live="polite" hidden></div>
+          </div>
+          <details class="wide" id="location-settings"><summary id="coordinate-title">Coordinates and timezone</summary><div class="fields location-fields">
+            <label><span data-label="lat">Latitude</span><input type="number" name="lat" min="-89.99" max="89.99" step="any" placeholder="13.0827"></label>
+            <label><span data-label="lon">Longitude</span><input type="number" name="lon" min="-180" max="180" step="any" placeholder="80.2707"></label>
+            <label class="wide"><span data-label="zone">IANA timezone</span><input name="zone" maxlength="100" placeholder="Asia/Kolkata"></label>
+          </div></details>
+          <label class="wide"><span data-label="language">Report language</span><select name="language"><option value="en">English</option><option value="ta">தமிழ் · Tamil</option><option value="ml">മലയാളം · Malayalam</option></select></label>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <button class="primary" id="generate" type="submit">Generate Jadagam</button>
+        <small class="privacy" id="privacy">Your birth details stay in this browser.</small>
+      </form>
+    </section>
+    <section id="report" hidden aria-label="Jadagam report"></section>
+    <section id="report-empty" class="site-page guide-page" hidden>
+      <h1 tabindex="-1">Jathagam report</h1><p>Enter your birth details to open your report here, or view a fictional example.</p>
+      <div class="hero-actions"><a class="site-button" href="#calculator">Open calculator</a><button class="site-button secondary" id="report-sample" type="button">View a sample report</button></div>
+    </section>
+    <section id="guide" class="site-page guide-page" hidden aria-labelledby="guide-title">
+      <h1 id="guide-title" tabindex="-1">Guide to your Jathagam</h1>
+      <details open><summary>What birth details should I enter?</summary><p>Use your birth date and the local time shown on your birth record. Choose the place where you were born so the calculator can use its coordinates and timezone.</p></details>
+      <details><summary>How do I read the South Indian chart?</summary><p>Each square represents a fixed zodiac sign. The marked Lagna square shows your rising sign. Graha abbreviations show where the planets and lunar nodes are placed. The report includes a key under the charts.</p></details>
+      <details><summary>What do the timing windows mean?</summary><p>The analysis applies traditional astrology rules to your chart and local Panchangam. The marriage view uses one chart, and the date and time suggestions use your birth location.</p></details>
+      <details><summary>Can I print my report?</summary><p>Open the report and choose Print / Save PDF. The birth ledger, charts, and tables are laid out for A4.</p></details>
+      <a class="site-button" href="#calculator">Open calculator</a>
+    </section>
+    <noscript>Enable JavaScript to calculate the report in your browser.</noscript>
+  </main>
+  <footer class="wrap footer"><span>Jadagam · South Indian charts</span><span>Temple photo by <a href="https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple,_Thanjavur_at_sunset.jpg">SuryaGeo92</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></footer>
+</body>
+</html>

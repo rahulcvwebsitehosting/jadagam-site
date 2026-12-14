@@ -1,0 +1,46 @@
+.site-nav{display:flex;align-items:center;gap:clamp(5px,2vw,25px)}
+.site-nav a{position:relative;padding:7px 3px;color:#f8e6c8;text-decoration:none;font-size:.97rem}
+.site-nav a::after{content:"";position:absolute;inset:auto 3px 2px;height:1px;background:var(--brass);transform:scaleX(0);transition:transform .22s ease}
+.site-nav a:hover::after,.site-nav a[aria-current=page]::after{transform:scaleX(1)}
+.site-hero{min-height:clamp(500px,65vw,640px);position:relative;overflow:hidden;display:flex;align-items:center;margin-top:25px;color:#fff4db;background:#382018;border:3px double #c69b56;isolation:isolate}
+.hero-photo,.hero-shade{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-photo{object-fit:cover;object-position:64% center;animation:temple-view 15s ease-out both}
+.hero-shade{background:linear-gradient(90deg,#211113f5 0%,#2b1317db 34%,#2b131773 62%,#2b131714 100%),linear-gradient(0deg,#260f15a3,transparent 45%)}
+.hero-content{max-width:680px;padding:52px clamp(22px,6vw,75px);animation:appear .7s ease-out both}
+.hero-tamil{color:#f4cf8b;margin-bottom:13px;font-size:1.17rem}
+.site-hero h1{color:#fff4df;font-size:clamp(2.65rem,7vw,5.9rem);letter-spacing:-.045em;line-height:1.02}
+.hero-content>p:not(.hero-tamil){max-width:42ch;line-height:1.62;margin:19px 0 25px;color:#f7e7cc;font-size:1.07rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+.site-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--brass);text-decoration:none;background:#f2d598;color:#461820;border-radius:2px;font-weight:bold;transition:background .2s ease,transform .2s ease}
+.site-button:hover{transform:translateY(-2px);background:#ffe6ae}
+.site-hero .secondary{background:#3b191bc9;color:#fff3dc}
+.photo-credit{position:absolute;right:9px;bottom:8px;padding:3px 7px;background:#251018aa;color:#fff3dd;font-size:.78rem}
+.home-features{padding:28px 0 35px}
+.home-features h2{text-align:center;font-size:clamp(1.65rem,3vw,2.1rem);margin-bottom:14px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feature-grid article{background:var(--sheet);border:1px solid var(--line);border-top:2px solid var(--gold);padding:21px;transition:box-shadow .23s ease,transform .23s ease}
+.feature-grid article:hover{transform:translateY(-3px);box-shadow:0 9px 20px #693d1820}
+.feature-icon{display:block;color:var(--gold);font-size:1.85rem;line-height:1;margin-bottom:8px}
+.feature-grid h3{margin-bottom:7px}
+.feature-grid p,.guide-page p{color:var(--muted);line-height:1.55}
+.guide-page{margin:28px 0 36px;background:var(--sheet);border:4px double var(--gold);padding:clamp(18px,4vw,42px)}
+.guide-page h1{margin-bottom:12px;font-size:clamp(1.9rem,4vw,3rem)}
+.guide-page p{max-width:68ch;margin:8px 0 12px}
+.guide-page details{border-top:1px solid var(--line);padding:11px 0}
+.guide-page summary{font-size:1.08rem;color:var(--maroon);font-weight:bold}
+.guide-page .site-button{margin-top:8px}
+.footer a{color:var(--maroon);text-underline-offset:2px}
+.entry:not([hidden]),.guide-page:not([hidden]),.report-sheet,.report-sheet #charts .chart{animation:appear .48s ease-out both}
+.report-sheet #charts .chart+.chart{animation-delay:.12s}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes temple-view{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media(max-width:670px){
+  .top-inner{justify-content:flex-start;gap:1px 14px;padding:7px 0}
+  .site-hero{min-height:478px;margin-top:13px;align-items:flex-end}
+  .hero-photo{object-position:70% center}
+  .hero-shade{background:linear-gradient(0deg,#240f15f5 5%,#291014e6 34%,#2b14154f 86%),linear-gradient(90deg,#21111358,transparent)}
+  .hero-content{padding-bottom:42px}
+  .feature-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.site-page{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
