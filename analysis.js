@@ -9,6 +9,45 @@
   };
   const sign = x=>Math.floor(x/30);
   const around = (x,n)=>(x+n)%n;
+  const sounds=[
+    "Chu Che Cho La","Li Lu Le Lo","A I U E","O Va Vi Vu","Ve Vo Ka Ki","Ku Gha Nga Cha","Ke Ko Ha Hi",
+    "Hu He Ho Da","Di Du De Do","Ma Mi Mu Me","Mo Ta Ti Tu","Te To Pa Pi","Pu Sha Na Tha","Pe Po Ra Ri",
+    "Ru Re Ro Ta","Ti Tu Te To","Na Ni Nu Ne","No Ya Yi Yu","Ye Yo Bha Bhi","Bhu Dha Pha Dha","Bhe Bho Ja Ji",
+    "Ju Je Jo Khi","Ga Gi Gu Ge","Go Sa Si Su","Se So Da Di","Du Tha Jha Da","De Do Cha Chi"
+  ].map(row=>row.split(" "));
+
+  function relationshipThemes(chart) {
+    const bodies=chart.bodies;
+    const links=(division,house)=>{
+      const rising=C.division(division,bodies.Ascendant);
+      const target=(rising+6)%12, source=(rising+house-1)%12;
+      const seventh=C.lords[target], other=C.lords[source];
+      const a=C.division(division,bodies[seventh]), b=C.division(division,bodies[other]);
+      return a===source||b===target||(seventh!==other&&a===b);
+    };
+    const lord=C.lords[(sign(bodies.Ascendant)+6)%12];
+    const quarter=Math.min(107,Math.floor(bodies[lord]/(C.ARC/4)));
+    return {romanceD1:links(1,5),romanceD9:links(9,5),familyD1:links(1,2)||links(1,4),
+      lord,star:Math.floor(quarter/4),pada:quarter%4+1,sound:sounds[Math.floor(quarter/4)][quarter%4]};
+  }
+
+  function familyWindows(chart,from,to) {
+    const [rasi,divisional]=familyIndicators(chart);
+    const windows=[];
+    for(const major of chart.major) {
+      for(const sub of C.periods(major.start,major.lord,major.end-major.start)){
+        const start=Math.max(from,sub.start),end=Math.min(to,sub.end);
+        if(end<=start) continue;
+        const planet=C.order[major.lord],subPlanet=C.order[sub.lord];
+        const lords=new Set([rasi.lord,divisional.lord]);
+        const involved=[...new Set([planet,subPlanet])].filter(p=>lords.has(p));
+        if(!involved.length) continue;
+        const score=involved.length*2+Number(lords.has(subPlanet))+Number([planet,subPlanet].includes("Jupiter"));
+        windows.push({start,end,planet,subPlanet,score});
+      }
+    }
+    return windows.sort((a,b)=>b.score-a.score||a.start-b.start).slice(0,3).sort((a,b)=>a.start-b.start);
+  }
 
   function themes(chart,key) {
     const config=activities[key], bodies=chart.bodies, asc=sign(bodies.Ascendant);
@@ -124,5 +163,5 @@
     }
     return windows.sort((a,b)=>b.score-a.score||a.start-b.start).slice(0,6).sort((a,b)=>a.start-b.start);
   }
-  globalThis.JadagamAnalysis={activities,periodWindows,currentPeriod,familyIndicators,auspiciousWindows,localDay};
+  globalThis.JadagamAnalysis={activities,periodWindows,currentPeriod,familyIndicators,familyWindows,relationshipThemes,auspiciousWindows,localDay};
 })();

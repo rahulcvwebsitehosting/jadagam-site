@@ -272,7 +272,7 @@
     const sign=v=>Math.floor(v/30);
     const entries=Object.entries(result.bodies), asc=sign(result.bodies.Ascendant);
     const linkSections=[["charts",w.charts],["panchang",w.summary],["positions",w.positions],["dasha",w.dasha],["varga",w.varga],["rules",w.rules]];
-    const actions='<div class="actions"><button type="button" id="analyze" class="analysis-launch" aria-controls="analysis-panel" aria-expanded="false">'+escape(a.button)+'</button><button type="button" id="edit">'+escape(w.edit)+'</button><button type="button" id="print">'+escape(w.print)+'</button></div>';
+    const actions='<div class="actions"><button type="button" id="analyze" class="analysis-launch" aria-controls="analysis-panel" aria-expanded="false">'+escape(a.button)+'</button><button type="button" id="edit">'+escape(w.edit)+'</button><button type="button" id="print">'+escape(w.print)+'</button><button type="button" data-porutham-role="bride">Use as bride</button><button type="button" data-porutham-role="groom">Use as groom</button></div>';
     const title='<header class="report-head"><div class="report-emblem" aria-hidden="true">✦</div>'+
       (lang==="en"?'<p class="report-script" lang="ta">ஜாதகக் கட்டம்</p>':'')+
       '<p class="report-kicker">'+escape(w.report+" · "+chartText.style)+'</p><h1 id="report-title" tabindex="-1">'+escape(person)+'</h1><div class="flourish" aria-hidden="true"><span>◆</span></div></header>';
@@ -337,6 +337,9 @@
       ]))+'<p class="muted">'+escape(ds.method)+'</p>';
     const rule=section("rules",w.rules,dosha+'<ul class="rule-list">'+Object.entries(result.yogaFlags).map(([name,value])=>'<li><strong>'+escape(name+" · "+(value?w.yes:w.no))+'</strong><small lang="en">'+escape(yogaRules[name])+'</small></li>').join("")+'</ul><details><summary>'+escape(w.method)+'</summary><p class="muted" lang="en">Astronomy Engine supplies planetary positions. This report uses an approximate Lahiri offset, mean lunar nodes, whole-sign houses, Parashari divisions, and 365.25-day dasha years.</p><p><a href="https://lagnal.com/tamil/blog/sevvai-dosham">Tamil method</a> · <a href="https://www.drikpanchang.com/jyotisha/mangal-dosha/mangal-dosha-calculator.html?lang=en">Expanded house list</a> · <a href="https://raniastro.com/blog/doshas/chevvai-dosham">House and sign exceptions</a></p></details>');
     report.innerHTML=actions+'<article class="report-sheet">'+title+nameplate+tiles+nav+'<div id="analysis-panel" hidden></div>'+charts+summary+positions+dasha+varga+rule+'</article>';
+    report.querySelectorAll("[data-porutham-role]").forEach(button=>button.addEventListener("click",()=>{
+      document.dispatchEvent(new CustomEvent("jadagam:use-for-porutham",{detail:{role:button.dataset.poruthamRole,star:result.star,pada:result.pada}}));
+    }));
     report.hidden=false;
     document.body.classList.add("has-report");
     document.dispatchEvent(new Event("jadagam:report"));
@@ -391,6 +394,19 @@
             ml:["ഇവിടെ പരിശോധിച്ച ഗുരു ബന്ധം രണ്ട് ചാർട്ടിലും കാണുന്നില്ല.","ഒരു ചാർട്ടിൽ ഗുരുവിന് അഞ്ചാം ഭാവമോ അതിന്റെ അധിപനുമായോ ബന്ധമുണ്ട്. ഇത് പരമ്പരാഗതമായി കുടുംബത്തിന് അനുകൂല സൂചനയാണ്.","രണ്ട് ചാർട്ടിലും ഗുരുവിന് അഞ്ചാം ഭാവമോ അതിന്റെ അധിപനുമായോ ബന്ധമുണ്ട്. ഇത് ആവർത്തിക്കുന്ന അനുകൂല കുടുംബസൂചനയാണ്."]
           };
           const family=engine.familyIndicators(result);
+          const path=engine.relationshipThemes(result);
+          const familyPeriods=engine.familyWindows(result,Math.max(clock,+adult),+horizon);
+          const pathIndex=Number(path.romanceD1||path.romanceD9)+Number(path.familyD1)*2;
+          const pathSummary={
+            en:["No clear route under these rules","Romance indicators stand out","Family-involvement indicators stand out","Both romance and family-involvement indicators appear"],
+            ta:["இந்த விதிகளில் தெளிவான அறிகுறி இல்லை","காதல் தொடர்பு அதிகம் தெரிகிறது","குடும்பப் பங்களிப்பு அதிகம் தெரிகிறது","காதல் மற்றும் குடும்பப் பங்களிப்பு இரண்டும் தெரிகின்றன"],
+            ml:["ഈ നിയമങ്ങളിൽ വ്യക്തമായ സൂചനയില്ല","പ്രണയ സൂചനകൾ എടുത്തുനിൽക്കുന്നു","കുടുംബ പങ്കാളിത്തത്തിന്റെ സൂചനകൾ എടുത്തുനിൽക്കുന്നു","പ്രണയത്തിന്റെയും കുടുംബ പങ്കാളിത്തത്തിന്റെയും സൂചനകളുണ്ട്"]
+          }[lang][pathIndex];
+          const extras={
+            en:{path:"Love or arranged marriage",romance:"Romance link",related:"Family involvement",name:"Symbolic spouse-name sound",nameNote:"This illustrative sound uses the seventh lord’s Nakshatra and pada. Nakshatra syllables are a naming tradition. A chart cannot establish a future spouse’s actual name or initial.",familyTime:"Family-related Dasha windows",familyNote:"These periods involve the D1 or D7 fifth lord. They describe themes of family life and do not forecast conception or a birth date.",birthNote:"A chart cannot establish how a couple will meet or choose to marry.",yes:"Link found",no:"No link under this rule"},
+            ta:{path:"காதல் அல்லது ஏற்பாட்டுத் திருமணம்",romance:"காதல் தொடர்பு",related:"குடும்பத் தொடர்பு",name:"துணையின் பெயருக்கான குறியீட்டு ஒலி",nameNote:"ஏழாம் அதிபதியின் நட்சத்திரம் மற்றும் பாதம் அடிப்படையில் இந்த ஒலி காட்டப்படுகிறது. உண்மையான பெயரையோ முதல் எழுத்தையோ ஜாதகத்தால் உறுதிப்படுத்த முடியாது.",familyTime:"குடும்பம் சார்ந்த தசா காலங்கள்",familyNote:"இந்த காலங்கள் ராசி அல்லது சப்தாம்சத்தின் ஐந்தாம் அதிபதியுடன் தொடர்புடையவை. கர்ப்பம் அல்லது பிறப்புத் தேதியை இவை கணிப்பதில்லை.",birthNote:"திருமணம் எவ்வாறு அமையும் என்பதை ஜாதகத்தால் உறுதிப்படுத்த முடியாது.",yes:"தொடர்பு உள்ளது",no:"இந்த விதியில் தொடர்பு இல்லை"},
+            ml:{path:"പ്രണയവിവാഹമോ കുടുംബം ആലോചിച്ചുള്ള വിവാഹമോ",romance:"പ്രണയ സൂചന",related:"കുടുംബ പങ്കാളിത്തം",name:"പങ്കാളിയുടെ പേരിനുള്ള പ്രതീകാത്മക ശബ്ദം",nameNote:"ഏഴാം ഭാവാധിപന്റെ നക്ഷത്രവും പാദവും ഉപയോഗിച്ചുള്ള ഒരു ഉദാഹരണമാണ് ഇത്. പങ്കാളിയുടെ യഥാർത്ഥ പേരോ ആദ്യ അക്ഷരമോ ജാതകം നിർണ്ണയിക്കില്ല.",familyTime:"കുടുംബവുമായി ബന്ധപ്പെട്ട ദശാകാലങ്ങൾ",familyNote:"രാശിയിലോ സപ്താംശത്തിലോ അഞ്ചാം ഭാവാധിപനുമായി ബന്ധപ്പെട്ട കാലങ്ങളാണിവ. ഗർഭധാരണ തീയതിയോ ജനന തീയതിയോ ഇവ പ്രവചിക്കുന്നില്ല.",birthNote:"വിവാഹം എങ്ങനെയാകും എന്ന് ജാതകത്തിൽ നിന്ന് ഉറപ്പിക്കാൻ കഴിയില്ല.",yes:"ബന്ധം കണ്ടെത്തി",no:"ഈ രീതിയിൽ ബന്ധം കണ്ടെത്തിയില്ല"}
+          }[lang];
           const familyRows=family.map(p=>[
             p.division===1?"D1 · Rasi":"D7 · Saptamsa",signs[p.fifth],planet(p.lord)+" · "+life.inHouse+" "+p.lordHouse,
             p.jupiterHouse,p.occupants.map(planet).join(", ")||"—"
@@ -402,8 +418,14 @@
             '<p class="muted">'+escape(life.marriageNote)+'</p></article>'+
             '<article class="life-card"><h3>'+escape(life.now)+'</h3><strong>'+escape(current?a[activity]+" · "+(current.strong?life.strong:life.neutral):life.noCurrent)+'</strong>'+
             (current?'<p>'+escape(planet(current.planet)+" / "+planet(current.subPlanet)+" · "+life.until+" "+day(current.end))+'</p><p class="muted">'+escape(reasons(current))+'</p>':'')+'</article>'+
+            '<article class="life-card"><h3>'+escape(extras.path)+'</h3><strong>'+escape(pathSummary)+'</strong><p>'+escape(extras.romance+" · D1: "+extras[path.romanceD1?"yes":"no"]+" · D9: "+extras[path.romanceD9?"yes":"no"])+'</p>'+
+            '<p>'+escape(extras.related+" · D1: "+extras[path.familyD1?"yes":"no"])+'</p><p class="muted">'+escape(extras.birthNote)+'</p></article>'+
+            '<article class="life-card"><h3>'+escape(extras.name)+'</h3><strong>'+escape(path.sound)+'</strong><p>'+escape(planet(path.lord)+" · "+stars[path.star]+" · "+w.pada+" "+path.pada)+'</p>'+
+            '<p class="muted">'+escape(extras.nameNote)+'</p></article>'+
             '<article class="life-card life-family"><h3>'+escape(life.family)+'</h3><p>'+escape(links[lang][family.filter(p=>p.jupiterLink).length])+'</p><p class="muted">'+escape(life.unknown)+'</p>'+
-            table([w.charts,life.fifth,life.fifthLord,life.jupiter,life.occupants],familyRows)+'</article>';
+            table([w.charts,life.fifth,life.fifthLord,life.jupiter,life.occupants],familyRows)+
+            '<h3>'+escape(extras.familyTime)+'</h3><p class="muted">'+escape(extras.familyNote)+'</p>'+
+            (familyPeriods.length?table([a.timing,w.major+" / "+w.sub],familyPeriods.map(p=>[day(p.start)+" – "+day(p.end),planet(p.planet)+" / "+planet(p.subPlanet)])):'<p>'+escape(a.noPeriod)+'</p>')+'</article>';
           const periodRows=reading.windows.map(p=>[
             day(p.start)+" – "+day(p.end),planet(p.planet)+" / "+planet(p.subPlanet),
             [describe(p.planet,p.majorSignals),describe(p.subPlanet,p.subSignals)].filter(Boolean).join(" · ")

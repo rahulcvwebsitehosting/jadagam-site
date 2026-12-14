@@ -12,6 +12,7 @@
   <script defer src="tn-places.js"></script>
   <script defer src="calc.js"></script>
   <script defer src="analysis.js"></script>
+  <script defer src="porutham.js"></script>
   <script defer src="app.js"></script>
   <script defer src="site.js"></script>
 </head>
@@ -20,7 +21,7 @@
     <div class="wrap top-inner">
       <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span><span>Jadagam</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#calculator">Calculator</a><a href="#report">Report</a><a href="#guide">Guide</a>
+        <a href="#home">Home</a><a href="#calculator">Calculator</a><a href="#report">Report</a><a href="#porutham">Porutham</a><a href="#guide">Guide</a>
       </nav>
     </div>
   </header>
@@ -92,6 +93,25 @@
       </form>
     </section>
     <section id="report" hidden aria-label="Jadagam report"></section>
+    <section class="site-page guide-page" id="porutham" hidden>
+      <h1 tabindex="-1">Thirumana Porutham <span lang="ta">திருமணப் பொருத்தம்</span></h1>
+      <p>Compare ten traditional checks using each person’s birth star and pada. Use the calculator first if either person’s birth star is unknown, then choose the role from their report.</p>
+      <form id="porutham-form" class="fields">
+        <fieldset class="control-group"><legend>Bride · பெண்</legend><div class="fields">
+          <label>Birth star<select name="brideStar" required><option value="">Select</option></select></label>
+          <label>Pada<select name="bridePada" required><option value="">Select</option></select></label>
+        </div></fieldset>
+        <fieldset class="control-group"><legend>Groom · ஆண்</legend><div class="fields">
+          <label>Birth star<select name="groomStar" required><option value="">Select</option></select></label>
+          <label>Pada<select name="groomPada" required><option value="">Select</option></select></label>
+        </div></fieldset>
+        <div class="hero-actions wide"><button class="site-button" type="submit">Check 10 Poruthams</button><button id="porutham-sample" type="button">Try an example</button><a href="#calculator">Calculate a birth chart</a></div>
+      </form>
+      <section id="porutham-result" class="section" hidden></section>
+      <details><summary>Calculation method and variations</summary><p>Counts start at the bride’s star or Moon sign and include both endpoints. Rasi is derived from the pada. Rajju uses distinct groups without an ascending-versus-descending exemption. Yoni checks the listed hostile animals and gives partial credit to other mixed pairs. Same-star Dina is shown for review. The report uses a documented Tamil rule set; other almanacs and astrologers may apply different exceptions.</p>
+        <p><a href="https://navapanchangam.com/learn/matching/ten-poruthams-marriage-matching">Tamil matching method</a> · <a href="https://www.prokerala.com/astrology/porutham/10-porutham-for-marriage.htm">Prokerala’s ten checks</a></p>
+      </details>
+    </section>
     <section id="report-empty" class="site-page guide-page" hidden>
       <h1 tabindex="-1">Jathagam report</h1><p>Enter your birth details to open your report here, or view a fictional example.</p>
       <div class="hero-actions"><a class="site-button" href="#calculator">Open calculator</a><button class="site-button secondary" id="report-sample" type="button">View a sample report</button></div>

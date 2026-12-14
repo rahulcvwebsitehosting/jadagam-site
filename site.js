@@ -1,9 +1,9 @@
 (() => {
   "use strict";
   const el=id=>document.getElementById(id);
-  const pages={home:el("home"),calculator:el("entry"),report:el("report"),guide:el("guide")};
+  const pages={home:el("home"),calculator:el("entry"),report:el("report"),porutham:el("porutham"),guide:el("guide")};
   const sections=new Set(["charts","panchang","positions","dasha","varga","rules"]);
-  const names={home:"South Indian Jathagam",calculator:"Jathagam Calculator",report:"Jathagam Report",guide:"Jathagam Guide"};
+  const names={home:"South Indian Jathagam",calculator:"Jathagam Calculator",report:"Jathagam Report",porutham:"Thirumana Porutham",guide:"Jathagam Guide"};
   let hasReport=false;
   function route(focus=false) {
     const hash=location.hash.slice(1), section=sections.has(hash);
