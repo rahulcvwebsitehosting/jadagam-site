@@ -102,6 +102,11 @@
     ta:{marriage:"திருமணத்திற்கான வலுவான காலம்",marriageNote:"அடுத்த பத்து ஆண்டுகளில் ராசி, நவாம்ச விதிகளின்படி அதிக மதிப்பெண் பெற்ற காலம் இது. திருமண நாள் இருவரின் முடிவைப் பொறுத்தது.",family:"குழந்தைகள் மற்றும் குடும்பம்",fifth:"ஐந்தாம் பாவ ராசி",fifthLord:"ஐந்தாம் அதிபதி",jupiter:"குரு இருக்கும் பாவம்",occupants:"ஐந்தாம் பாவக் கிரகங்கள்",inHouse:"பாவம்",unknown:"ஜாதகத்தின் மூலம் குடும்பம் பற்றிய பாரம்பரியக் கருத்துகளைப் பார்க்கலாம். எத்தனை குழந்தைகள் பிறக்கும் என்பதை நம்பகமாகக் கூற முடியாது.",now:"தற்போதைய காலம் எப்படி உள்ளது?",until:"வரை",strong:"இந்த வாசிப்பின்படி சாதகமான காலம்",neutral:"இந்தச் செயலுக்கு வலுவான அறிகுறி இல்லை",noCurrent:"கணக்கிட்ட கால வரிசையில் தற்போதைய தசை இல்லை.",planned:"நாள் பார்த்துத் திட்டமிடுதல்",planNote:"குறுகிய பஞ்சாங்க நேரங்களுக்கு கீழே செயலும் தேதியும் தேர்ந்தெடுக்கவும். தற்போதைய தசாப் பலன் நீண்ட காலத்தைக் குறிக்கிறது."},
     ml:{marriage:"വിവാഹത്തിന് കൂടുതൽ അനുകൂലമായി കാണുന്ന കാലം",marriageNote:"രാശി, നവാംശ നിയമങ്ങൾ അനുസരിച്ച് അടുത്ത പത്ത് വർഷത്തിലെ ഏറ്റവും ഉയർന്ന വിലയിരുത്തലുള്ള കാലമാണിത്. വിവാഹ തീയതി ഇരുവരുടെയും തീരുമാനത്തെ ആശ്രയിച്ചിരിക്കുന്നു.",family:"കുട്ടികളും കുടുംബവും",fifth:"അഞ്ചാം ഭാവത്തിലെ രാശി",fifthLord:"അഞ്ചാം ഭാവാധിപൻ",jupiter:"ഗുരുവിന്റെ ഭാവം",occupants:"അഞ്ചാം ഭാവത്തിലെ ഗ്രഹങ്ങൾ",inHouse:"ഭാവം",unknown:"ജാതകത്തിൽ കുടുംബത്തെക്കുറിച്ചുള്ള പരമ്പരാഗത സൂചനകൾ വായിക്കാം. കുട്ടികളുടെ എണ്ണം വിശ്വസനീയമായി പ്രവചിക്കാൻ കഴിയില്ല.",now:"ഇപ്പോഴത്തെ കാലം എങ്ങനെ?",until:"വരെ",strong:"ഈ വായനയിൽ അനുകൂലം",neutral:"ഈ കാര്യത്തിന് ശക്തമായ സൂചനയില്ല",noCurrent:"കണക്കാക്കിയ സമയക്രമത്തിൽ ഇപ്പോഴത്തെ ദശ ലഭ്യമല്ല.",planned:"തീയതി നോക്കി ആസൂത്രണം",planNote:"ചെറിയ പഞ്ചാംഗ സമയങ്ങൾക്കായി താഴെ കാര്യവും തീയതിയും തിരഞ്ഞെടുക്കുക. ഇപ്പോഴത്തെ ദശ കൂടുതൽ നീണ്ട കാലത്തെയാണ് സൂചിപ്പിക്കുന്നത്."}
   };
+  const doshaText={
+    en:{tamil:"Tamil · Lagna",expanded:"Expanded · Lagna, Moon and Venus",reference:"Counted from",position:"Mars house",exceptions:"Applied exceptions",present:"Present after exceptions",absent:"No triggering placement",cancelled:"Placement found · cancelled",ownSign:"Mars is in its own sign",exalted:"Mars is exalted",jupiterConjunct:"Jupiter and Mars share a sign",jupiterAspect:"Jupiter aspects Mars (5th, 7th or 9th by sign)",houseSign:"House and sign exception",marsSign:"Mars sign",method:"The Tamil result uses houses 2, 4, 7, 8 and 12 from Lagna. The expanded check also counts house 1 and checks the Moon and Venus. Both use the listed sign, house-and-sign and Jupiter exceptions. Other traditions may apply additional rules."},
+    ta:{tamil:"தமிழ் முறை · லக்னம்",expanded:"விரிவான முறை · லக்னம், சந்திரன், சுக்கிரன்",reference:"எண்ணும் தொடக்கம்",position:"செவ்வாய் இருக்கும் பாவம்",exceptions:"பொருந்தும் விதிவிலக்குகள்",present:"விதிவிலக்குகளுக்குப் பிறகும் தோஷம் உள்ளது",absent:"தோஷ இடத்தில் செவ்வாய் இல்லை",cancelled:"தோஷ இடம் உள்ளது · விதிவிலக்கால் நீங்குகிறது",ownSign:"செவ்வாய் ஆட்சி ராசியில் உள்ளது",exalted:"செவ்வாய் உச்சம் பெற்றுள்ளது",jupiterConjunct:"குருவும் செவ்வாயும் ஒரே ராசியில் உள்ளன",jupiterAspect:"குருவின் 5, 7 அல்லது 9ஆம் பார்வை செவ்வாய் மீது உள்ளது",houseSign:"பாவம் மற்றும் ராசி விதிவிலக்கு",marsSign:"செவ்வாய் ராசி",method:"தமிழ் முறையில் லக்னத்திலிருந்து 2, 4, 7, 8, 12ஆம் இடங்கள் பார்க்கப்படும். விரிவான முறையில் 1ஆம் இடமும் சேரும். சந்திரன், சுக்கிரனிலிருந்தும் கணக்கிடப்படும். இரண்டு முறைகளிலும் இங்கு பட்டியலிட்ட விதிவிலக்குகள் பொருந்தும்."},
+    ml:{tamil:"തമിഴ് രീതി · ലഗ്നം",expanded:"വിപുലമായ രീതി · ലഗ്നം, ചന്ദ്രൻ, ശുക്രൻ",reference:"എണ്ണം തുടങ്ങുന്ന സ്ഥാനം",position:"ചൊവ്വയുടെ ഭാവം",exceptions:"ബാധകമായ ഒഴിവുകൾ",present:"ഒഴിവുകൾ പരിഗണിച്ചിട്ടും ദോഷമുണ്ട്",absent:"ദോഷസ്ഥാനത്ത് ചൊവ്വയില്ല",cancelled:"ദോഷസ്ഥാനം കണ്ടെത്തി · ഒഴിവ് ബാധകം",ownSign:"ചൊവ്വ സ്വക്ഷേത്രത്തിലാണ്",exalted:"ചൊവ്വ ഉച്ചരാശിയിലാണ്",jupiterConjunct:"ഗുരുവും ചൊവ്വയും ഒരേ രാശിയിലാണ്",jupiterAspect:"ഗുരുവിന്റെ 5, 7 അല്ലെങ്കിൽ 9-ാം ദൃഷ്ടി ചൊവ്വയ്ക്കുണ്ട്",houseSign:"ഭാവവും രാശിയും അടിസ്ഥാനമാക്കിയ ഒഴിവ്",marsSign:"ചൊവ്വയുടെ രാശി",method:"തമിഴ് രീതിയിൽ ലഗ്നത്തിൽ നിന്ന് 2, 4, 7, 8, 12 ഭാവങ്ങൾ നോക്കുന്നു. വിപുലമായ രീതിയിൽ ഒന്നാം ഭാവവും ചന്ദ്രൻ, ശുക്രൻ എന്നിവയിൽ നിന്നുള്ള എണ്ണലും ഉൾപ്പെടുന്നു. രണ്ട് രീതികളിലും ഇവിടെ നൽകിയ ഒഴിവുകൾ ബാധകമാണ്."}
+  };
   function applyLanguage(lang) {
     const w=words[lang]??en;
     const a=analysisText[lang];
@@ -243,6 +248,7 @@
   function render(input, result) {
     const {lang,zone,birth,place,person,gender,lat,lon,date}=input;
     const w=applyLanguage(lang), tr=local[lang], a=analysisText[lang], engine=JadagamAnalysis, life=lifeText[lang];
+    const ds=doshaText[lang];
     const chartText=chartLabels[lang];
     const signs=tr?tr.signs.split(" "):C.signs, stars=tr?tr.stars.split("|"):C.stars;
     const planet=name=>tr?tr.planets.split(" ")[bodies.indexOf(name)]:name;
@@ -310,9 +316,13 @@
       });
     }
     const varga=section("varga",w.varga,'<details><summary>'+escape(w.charts)+'</summary><div class="chart-list">'+C.vargas.map(([d,n])=>chart(d,d===1?w.rasi:d===9?w.nav:n)).join("")+'</div>'+legend+'</details><label for="division-view">'+escape(w.table)+'</label><select id="division-view"><option value="sign">'+escape(w.rasi)+'</option><option value="house">'+escape(w.house)+'</option><option value="lord">'+escape(w.lord)+'</option></select><div id="division-table">'+table([w.table,...bodies.map(planet)],divisionRows("sign"))+'</div>');
-    const flags=result.marsHouses.map(h=>[1,2,4,7,8,12].includes(h));
-    const dosha=table([w.mas,w.house,w.mas],[[w.lagnam,result.marsHouses[0],flags[0]?w.yes:w.no],[w.moon,result.marsHouses[1],flags[1]?w.yes:w.no],[w.venus,result.marsHouses[2],flags[2]?w.yes:w.no]]);
-    const rule=section("rules",w.rules,dosha+'<ul class="rule-list">'+Object.entries(result.yogaFlags).map(([name,value])=>'<li><strong>'+escape(name+" · "+(value?w.yes:w.no))+'</strong><small lang="en">'+escape(yogaRules[name])+'</small></li>').join("")+'</ul><details><summary>'+escape(w.method)+'</summary><p class="muted" lang="en">Astronomy Engine supplies planetary positions. This report uses an approximate Lahiri offset, mean lunar nodes, whole-sign houses, Parashari divisions, and 365.25-day dasha years. Kuja checks count the 1st, 2nd, 4th, 7th, 8th and 12th houses from each reference. The checks show the basic placements before cancellations or exceptions.</p></details>');
+    const sevvai=result.sevvai;
+    const dosha='<h3>'+escape(w.mas)+'</h3><p><strong>'+escape(ds.tamil+" · "+ds[sevvai.tamil])+'</strong></p>'+
+      '<p>'+escape(ds.expanded+" · "+ds[sevvai.expanded])+'</p><p class="muted">'+escape(ds.marsSign+" · "+signs[sevvai.mars])+'</p>'+
+      table([ds.reference,ds.position,ds.tamil,ds.expanded,ds.exceptions],sevvai.rows.map(row=>[
+        planet(row.reference),row.position,row.tamil===null?"—":ds[row.tamil],ds[row.expanded],row.exceptions.map(key=>ds[key]).join(" · ")||"—"
+      ]))+'<p class="muted">'+escape(ds.method)+'</p>';
+    const rule=section("rules",w.rules,dosha+'<ul class="rule-list">'+Object.entries(result.yogaFlags).map(([name,value])=>'<li><strong>'+escape(name+" · "+(value?w.yes:w.no))+'</strong><small lang="en">'+escape(yogaRules[name])+'</small></li>').join("")+'</ul><details><summary>'+escape(w.method)+'</summary><p class="muted" lang="en">Astronomy Engine supplies planetary positions. This report uses an approximate Lahiri offset, mean lunar nodes, whole-sign houses, Parashari divisions, and 365.25-day dasha years.</p><p><a href="https://lagnal.com/tamil/blog/sevvai-dosham">Tamil method</a> · <a href="https://www.drikpanchang.com/jyotisha/mangal-dosha/mangal-dosha-calculator.html?lang=en">Expanded house list</a> · <a href="https://raniastro.com/blog/doshas/chevvai-dosham">House and sign exceptions</a></p></details>');
     report.innerHTML=actions+'<article class="report-sheet">'+title+nameplate+tiles+nav+'<div id="analysis-panel" hidden></div>'+charts+summary+positions+dasha+varga+rule+'</article>';
     report.hidden=false;
     document.body.classList.add("has-report");
@@ -375,6 +385,7 @@
           byId("life-overview").innerHTML=
             '<article class="life-card"><h3>'+escape(life.marriage)+'</h3><strong>'+escape(best?day(best.start)+" – "+day(best.end):a.noPeriod)+'</strong>'+
             (best?'<p>'+escape(planet(best.planet)+" / "+planet(best.subPlanet))+'</p><p class="muted">'+escape(reasons(best))+'</p>':'')+
+            '<p><a href="#rules">'+escape(w.mas+" · "+ds.tamil+" · "+ds[sevvai.tamil])+'</a></p>'+
             '<p class="muted">'+escape(life.marriageNote)+'</p></article>'+
             '<article class="life-card"><h3>'+escape(life.now)+'</h3><strong>'+escape(current?a[activity]+" · "+(current.strong?life.strong:life.neutral):life.noCurrent)+'</strong>'+
             (current?'<p>'+escape(planet(current.planet)+" / "+planet(current.subPlanet)+" · "+life.until+" "+day(current.end))+'</p><p class="muted">'+escape(reasons(current))+'</p>':'')+'</article>'+

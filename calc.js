@@ -47,6 +47,29 @@
     return {star:Math.floor(moon/ARC),sign:Math.floor(moon/30),tithi:Math.floor(phase/12),karana:Math.floor(phase/6)};
   }
   const house = (r,a) => mod(r-a,12)+1;
+  function sevvaiDosha(bodies) {
+    const sign = longitude => Math.floor(longitude/30);
+    const mars = sign(bodies.Mars), jupiterHouse = house(mars,sign(bodies.Jupiter));
+    const common = [];
+    if ([0,7].includes(mars)) common.push("ownSign");
+    if (mars===9) common.push("exalted");
+    if (jupiterHouse===1) common.push("jupiterConjunct");
+    if ([5,7,9].includes(jupiterHouse)) common.push("jupiterAspect");
+    const houseExceptions = {2:[2,5],4:[0,7],7:[3,9],8:[8,11],12:[1,6]};
+    const tamilHouses = [2,4,7,8,12];
+    const rows = ["Ascendant","Moon","Venus"].map(reference=>{
+      const position=house(mars,sign(bodies[reference]));
+      const expandedHit=position===1||tamilHouses.includes(position);
+      const tamilHit=reference==="Ascendant"&&tamilHouses.includes(position);
+      const exceptions=expandedHit?[...common]:[];
+      if (expandedHit&&houseExceptions[position]?.includes(mars)) exceptions.push("houseSign");
+      const status=hit=>hit?(exceptions.length?"cancelled":"present"):"absent";
+      return {reference,position,exceptions,expanded:status(expandedHit),tamil:reference==="Ascendant"?status(tamilHit):null};
+    });
+    const expanded=rows.some(row=>row.expanded==="present")?"present":
+      rows.some(row=>row.expanded==="cancelled")?"cancelled":"absent";
+    return {mars,rows,tamil:rows[0].tamil,expanded};
+  }
   function division(d, lon) {
     const s = Math.floor(lon/30), x = lon % 30, part = Math.floor(x*d/30), even = s%2 === 1;
     const modality = s%3;
@@ -108,7 +131,6 @@
     const tithiAngle=mod(moon-bodies.Sun);
     const observer = new A.Observer(lat,lon,0);
     const sunEvent = direction => A.SearchRiseSet("Sun",observer,direction,dayStart,1)?.date ?? null;
-    const marsHouses = [asc,moon,bodies.Venus].map(v=>house(sign(bodies.Mars),sign(v)));
     const fromMoon = body=>house(sign(bodies[body]),sign(moon));
     const fromSun = body=>house(sign(bodies[body]),sign(bodies.Sun));
     const personal = ["Mercury","Venus","Mars","Jupiter","Saturn"];
@@ -127,8 +149,8 @@
       tithi:Math.floor(tithiAngle/12), karana:Math.floor(tithiAngle/6),
       panchangYoga:Math.floor(mod(moon+bodies.Sun)/ARC),
       starStart:boundary(birth,moon,within,-1),starEnd:boundary(birth,moon,ARC-within,1),
-      sunrise:sunEvent(1),sunset:sunEvent(-1),marsHouses,yogaFlags,remaining,
+      sunrise:sunEvent(1),sunset:sunEvent(-1),sevvai:sevvaiDosha(bodies),yogaFlags,remaining,
       major:periods(+birth-years[first]*YEAR+remaining,first)};
   }
-  globalThis.JadagamCalc={utcBirth,calculate,division,periods,signs,stars,lords,order,years,vargas,house,skyAt,DAY,ARC};
+  globalThis.JadagamCalc={utcBirth,calculate,division,periods,signs,stars,lords,order,years,vargas,house,skyAt,sevvaiDosha,DAY,ARC};
 })();
