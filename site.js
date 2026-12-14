@@ -13,7 +13,7 @@
     empty.hidden=page!=="report"||hasReport;
     document.body.classList.toggle("has-report",page==="report"&&hasReport);
     for(const link of document.querySelectorAll(".site-nav a")) {
-      if(link.hash==="#"+page) link.setAttribute("aria-current","page");
+      if((link.hash||"#home")==="#"+page) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
     }
     document.title=names[page]+" | Jadagam";

@@ -41,6 +41,7 @@
 @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes temple-view{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media(max-width:670px){
+  #porutham-form{grid-template-columns:1fr}
   .top-inner{justify-content:flex-start;gap:1px 14px;padding:7px 0}
   .site-hero{min-height:478px;margin-top:13px;align-items:flex-end}
   .hero-photo{object-position:70% center}

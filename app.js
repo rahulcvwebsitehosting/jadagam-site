@@ -39,6 +39,23 @@
   const allCities=[...tamilNaduCities,...shippedCities.filter(city=>!tamilNaduKeys.has(cityKey(city))),
     ...JadagamCities.filter(city=>!localKeys.has(cityKey(city)))];
   const placeNames=new Map(allCities.map(city=>[city,[city[0].split(",")[0],city[0],...(city[5]??[])].map(placeKey)]));
+  function suggestPlaces(query,country="") {
+    const q=placeKey(query), ranked=[[],[],[]], words=q.split(" ");
+    for(const city of allCities) {
+      if(country&&city[4]!==country) continue;
+      const names=placeNames.get(city);
+      const rank=names.includes(q)?0:names.some(name=>name.startsWith(q))?1:
+        words.every(word=>names.some(name=>name.includes(word)))?2:-1;
+      if(rank>=0&&ranked[rank].length<9) ranked[rank].push(city);
+    }
+    return ranked.flat().slice(0,9);
+  }
+  function resolvePlace(query,country="") {
+    const q=placeKey(query);
+    const exact=allCities.filter(city=>(!country||city[4]===country)&&placeNames.get(city).includes(q));
+    return exact.length===1?exact[0]:null;
+  }
+  globalThis.JadagamPlaces={suggest:suggestPlaces,resolve:resolvePlace};
   const countries=[...new Set(allCities.map(city=>city[4]))].sort();
   const placeInput=field("place"), cityMenu=byId("birth-cities"), placeStatus=byId("place-status");
   const pad=n=>String(n).padStart(2,"0");
@@ -184,17 +201,7 @@
     closeCities();
   }
   function showCities() {
-    const q=placeKey(placeInput.value), country=field("country").value;
-    const inCountry=city=>!country||city[4]===country;
-    const ranked=[[],[],[]];
-    for(const city of allCities) {
-      if(!inCountry(city)) continue;
-      const names=placeNames.get(city);
-      const rank=names.includes(q)?0:names.some(name=>name.startsWith(q))?1:
-        q.split(" ").every(word=>names.some(name=>name.includes(word)))?2:-1;
-      if(rank>=0&&ranked[rank].length<9) ranked[rank].push(city);
-    }
-    visibleCities=ranked.flat().slice(0,9);
+    visibleCities=suggestPlaces(placeInput.value,field("country").value);
     activeCity=-1;
     placeInput.removeAttribute("aria-activedescendant");
     cityMenu.replaceChildren(...visibleCities.map((city,index)=>{
@@ -259,7 +266,7 @@
   });
 
   function render(input, result) {
-    const {lang,zone,birth,place,person,gender,lat,lon,date}=input;
+    const {lang,zone,birth,place,person,gender,lat,lon,date,time}=input;
     const w=applyLanguage(lang), tr=local[lang], a=analysisText[lang], engine=JadagamAnalysis, life=lifeText[lang];
     const ds=doshaText[lang];
     const chartText=chartLabels[lang];
@@ -338,7 +345,7 @@
     const rule=section("rules",w.rules,dosha+'<ul class="rule-list">'+Object.entries(result.yogaFlags).map(([name,value])=>'<li><strong>'+escape(name+" · "+(value?w.yes:w.no))+'</strong><small lang="en">'+escape(yogaRules[name])+'</small></li>').join("")+'</ul><details><summary>'+escape(w.method)+'</summary><p class="muted" lang="en">Astronomy Engine supplies planetary positions. This report uses an approximate Lahiri offset, mean lunar nodes, whole-sign houses, Parashari divisions, and 365.25-day dasha years.</p><p><a href="https://lagnal.com/tamil/blog/sevvai-dosham">Tamil method</a> · <a href="https://www.drikpanchang.com/jyotisha/mangal-dosha/mangal-dosha-calculator.html?lang=en">Expanded house list</a> · <a href="https://raniastro.com/blog/doshas/chevvai-dosham">House and sign exceptions</a></p></details>');
     report.innerHTML=actions+'<article class="report-sheet">'+title+nameplate+tiles+nav+'<div id="analysis-panel" hidden></div>'+charts+summary+positions+dasha+varga+rule+'</article>';
     report.querySelectorAll("[data-porutham-role]").forEach(button=>button.addEventListener("click",()=>{
-      document.dispatchEvent(new CustomEvent("jadagam:use-for-porutham",{detail:{role:button.dataset.poruthamRole,star:result.star,pada:result.pada}}));
+      document.dispatchEvent(new CustomEvent("jadagam:use-for-porutham",{detail:{role:button.dataset.poruthamRole,person,place,date,time,zone,gender}}));
     }));
     report.hidden=false;
     document.body.classList.add("has-report");
@@ -463,12 +470,10 @@
       let place=field("place").value.trim();
       if (!person||!place) throw new Error("Enter a name and birthplace.");
       if(!selectedCity&&!field("lat").value&&!field("lon").value) {
-        const country=field("country").value, q=placeKey(place);
-        const matches=allCities.filter(city=>(!country||country===city[4])&&
-          placeNames.get(city).includes(q));
-        if(matches.length===1) {
-          selectCity(matches[0]);
-          place=matches[0][0];
+        const city=resolvePlace(place,field("country").value);
+        if(city) {
+          selectCity(city);
+          place=city[0];
         }
       }
       const lat=field("lat").valueAsNumber, lon=field("lon").valueAsNumber, zone=field("zone").value.trim();
@@ -484,7 +489,7 @@
       try {dayStart=C.utcBirth(date,"00:00",zone);}
       catch {dayStart=C.utcBirth(date,"12:00",zone);dayStart=new Date(+dayStart-12*3600000);}
       const result=C.calculate(birth,lat,lon,dayStart);
-      render({person,place,date,birth,zone,lat,lon,gender:field("gender").value,lang:field("language").value},result);
+      render({person,place,date,time,birth,zone,lat,lon,gender:field("gender").value,lang:field("language").value},result);
     } catch (e) {
       error.textContent=e.message;
       error.hidden=false;

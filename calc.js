@@ -44,7 +44,8 @@
   const sunSid = date => mod(A.Ecliptic(A.GeoVector("Sun",date,true)).elon - ayan(date));
   function skyAt(date) {
     const moon=moonSid(date), sun=sunSid(date), phase=mod(moon-sun);
-    return {star:Math.floor(moon/ARC),sign:Math.floor(moon/30),tithi:Math.floor(phase/12),karana:Math.floor(phase/6)};
+    const star=Math.floor(moon/ARC);
+    return {star,pada:Math.floor((moon-star*ARC)/(ARC/4))+1,sign:Math.floor(moon/30),tithi:Math.floor(phase/12),karana:Math.floor(phase/6)};
   }
   const house = (r,a) => mod(r-a,12)+1;
   function sevvaiDosha(bodies) {
