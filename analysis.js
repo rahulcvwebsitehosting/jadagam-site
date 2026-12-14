@@ -29,7 +29,7 @@
     return {signals,seventhLord,navLord};
   }
 
-  function periodWindows(chart,key,from,to) {
+  function rankedPeriods(chart,key,from,to) {
     const {signals,seventhLord,navLord}=themes(chart,key);
     const rows=[];
     for(const major of chart.major) {
@@ -41,10 +41,39 @@
         const score=majorSignals.reduce((sum,[,weight])=>sum+weight,0)+
           subSignals.reduce((sum,[,weight])=>sum+weight*2,0);
         const direct=[...majorSignals,...subSignals].some(([tag])=>tag!=="support");
-        if(direct && score>=5) rows.push({planet,subPlanet,start,end,score,majorSignals,subSignals});
+        rows.push({planet,subPlanet,start,end,score,majorSignals,subSignals,strong:direct&&score>=5});
       }
     }
-    return {seventhLord,navLord,windows:rows.sort((a,b)=>b.score-a.score||a.start-b.start).slice(0,4).sort((a,b)=>a.start-b.start)};
+    return {seventhLord,navLord,rows};
+  }
+  function periodWindows(chart,key,from,to) {
+    const {seventhLord,navLord,rows}=rankedPeriods(chart,key,from,to);
+    const best=rows.filter(row=>row.strong).sort((a,b)=>b.score-a.score||a.start-b.start).slice(0,4);
+    const strongest=best[0]??null;
+    return {seventhLord,navLord,strongest,windows:best.sort((a,b)=>a.start-b.start)};
+  }
+
+  function currentPeriod(chart,key,now) {
+    const major=chart.major.find(p=>p.start<=now&&now<p.end);
+    if(!major) return null;
+    return rankedPeriods(chart,key,now,major.end).rows[0]??null;
+  }
+
+  function familyIndicators(chart) {
+    const bodies=chart.bodies;
+    return [1,7].map(division=>{
+      const asc=C.division(division,bodies.Ascendant);
+      const fifth=(asc+4)%12;
+      const lord=C.lords[fifth];
+      const houseOf=body=>C.house(C.division(division,bodies[body]),asc);
+      const jupiterSign=C.division(division,bodies.Jupiter);
+      return {
+        division,fifth,lord,lordHouse:houseOf(lord),jupiterHouse:houseOf("Jupiter"),
+        jupiterLink:[1,5,7,9].includes(C.house(fifth,jupiterSign))||
+          C.division(division,bodies[lord])===jupiterSign,
+        occupants:Object.keys(bodies).filter(body=>body!=="Ascendant"&&houseOf(body)===5)
+      };
+    });
   }
 
   function localDay(value,zone) {
@@ -95,5 +124,5 @@
     }
     return windows.sort((a,b)=>b.score-a.score||a.start-b.start).slice(0,6).sort((a,b)=>a.start-b.start);
   }
-  globalThis.JadagamAnalysis={activities,periodWindows,auspiciousWindows,localDay};
+  globalThis.JadagamAnalysis={activities,periodWindows,currentPeriod,familyIndicators,auspiciousWindows,localDay};
 })();

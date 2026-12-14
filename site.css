@@ -30,6 +30,12 @@
 .guide-page summary{font-size:1.08rem;color:var(--maroon);font-weight:bold}
 .guide-page .site-button{margin-top:8px}
 .footer a{color:var(--maroon);text-underline-offset:2px}
+.life-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.life-card{min-width:0;padding:14px;border:1px solid var(--line);background:var(--sheet)}
+.life-card h3{margin:0 0 8px}
+.life-card strong{color:var(--maroon)}
+.life-card p{margin-top:7px}
+.life-family{grid-column:1/-1}
 .entry:not([hidden]),.guide-page:not([hidden]),.report-sheet,.report-sheet #charts .chart{animation:appear .48s ease-out both}
 .report-sheet #charts .chart+.chart{animation-delay:.12s}
 @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -41,6 +47,7 @@
   .hero-shade{background:linear-gradient(0deg,#240f15f5 5%,#291014e6 34%,#2b14154f 86%),linear-gradient(90deg,#21111358,transparent)}
   .hero-content{padding-bottom:42px}
   .feature-grid{grid-template-columns:1fr}
+  .life-overview{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.site-page{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}

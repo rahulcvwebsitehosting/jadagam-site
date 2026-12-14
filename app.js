@@ -97,6 +97,11 @@
   function section(id,title,content) {
     return '<section id="'+id+'" class="section card"><h2>'+escape(title)+'</h2>'+content+'</section>';
   }
+  const lifeText={
+    en:{marriage:"Strongest marriage window",marriageNote:"This is the highest-scoring window in the next ten years under this chart’s D1 and D9 rules. An actual wedding date depends on both people and their plans.",family:"Children and family",fifth:"Fifth-house sign",fifthLord:"Fifth lord",jupiter:"Jupiter’s house",occupants:"Planets in the fifth house",inHouse:"House",unknown:"A Jathagam can describe traditional family themes. It cannot reliably predict how many children you’ll have.",now:"How does this period look?",until:"Until",strong:"Supportive in this reading",neutral:"No strong indication for this activity",noCurrent:"No active Dasha period in the calculated timeline.",planned:"Planning by date",planNote:"Use the activity and date below for shorter Panchangam windows. The current Dasha reading covers the broader period."},
+    ta:{marriage:"திருமணத்திற்கான வலுவான காலம்",marriageNote:"அடுத்த பத்து ஆண்டுகளில் ராசி, நவாம்ச விதிகளின்படி அதிக மதிப்பெண் பெற்ற காலம் இது. திருமண நாள் இருவரின் முடிவைப் பொறுத்தது.",family:"குழந்தைகள் மற்றும் குடும்பம்",fifth:"ஐந்தாம் பாவ ராசி",fifthLord:"ஐந்தாம் அதிபதி",jupiter:"குரு இருக்கும் பாவம்",occupants:"ஐந்தாம் பாவக் கிரகங்கள்",inHouse:"பாவம்",unknown:"ஜாதகத்தின் மூலம் குடும்பம் பற்றிய பாரம்பரியக் கருத்துகளைப் பார்க்கலாம். எத்தனை குழந்தைகள் பிறக்கும் என்பதை நம்பகமாகக் கூற முடியாது.",now:"தற்போதைய காலம் எப்படி உள்ளது?",until:"வரை",strong:"இந்த வாசிப்பின்படி சாதகமான காலம்",neutral:"இந்தச் செயலுக்கு வலுவான அறிகுறி இல்லை",noCurrent:"கணக்கிட்ட கால வரிசையில் தற்போதைய தசை இல்லை.",planned:"நாள் பார்த்துத் திட்டமிடுதல்",planNote:"குறுகிய பஞ்சாங்க நேரங்களுக்கு கீழே செயலும் தேதியும் தேர்ந்தெடுக்கவும். தற்போதைய தசாப் பலன் நீண்ட காலத்தைக் குறிக்கிறது."},
+    ml:{marriage:"വിവാഹത്തിന് കൂടുതൽ അനുകൂലമായി കാണുന്ന കാലം",marriageNote:"രാശി, നവാംശ നിയമങ്ങൾ അനുസരിച്ച് അടുത്ത പത്ത് വർഷത്തിലെ ഏറ്റവും ഉയർന്ന വിലയിരുത്തലുള്ള കാലമാണിത്. വിവാഹ തീയതി ഇരുവരുടെയും തീരുമാനത്തെ ആശ്രയിച്ചിരിക്കുന്നു.",family:"കുട്ടികളും കുടുംബവും",fifth:"അഞ്ചാം ഭാവത്തിലെ രാശി",fifthLord:"അഞ്ചാം ഭാവാധിപൻ",jupiter:"ഗുരുവിന്റെ ഭാവം",occupants:"അഞ്ചാം ഭാവത്തിലെ ഗ്രഹങ്ങൾ",inHouse:"ഭാവം",unknown:"ജാതകത്തിൽ കുടുംബത്തെക്കുറിച്ചുള്ള പരമ്പരാഗത സൂചനകൾ വായിക്കാം. കുട്ടികളുടെ എണ്ണം വിശ്വസനീയമായി പ്രവചിക്കാൻ കഴിയില്ല.",now:"ഇപ്പോഴത്തെ കാലം എങ്ങനെ?",until:"വരെ",strong:"ഈ വായനയിൽ അനുകൂലം",neutral:"ഈ കാര്യത്തിന് ശക്തമായ സൂചനയില്ല",noCurrent:"കണക്കാക്കിയ സമയക്രമത്തിൽ ഇപ്പോഴത്തെ ദശ ലഭ്യമല്ല.",planned:"തീയതി നോക്കി ആസൂത്രണം",planNote:"ചെറിയ പഞ്ചാംഗ സമയങ്ങൾക്കായി താഴെ കാര്യവും തീയതിയും തിരഞ്ഞെടുക്കുക. ഇപ്പോഴത്തെ ദശ കൂടുതൽ നീണ്ട കാലത്തെയാണ് സൂചിപ്പിക്കുന്നത്."}
+  };
   function applyLanguage(lang) {
     const w=words[lang]??en;
     const a=analysisText[lang];
@@ -237,7 +242,7 @@
 
   function render(input, result) {
     const {lang,zone,birth,place,person,gender,lat,lon,date}=input;
-    const w=applyLanguage(lang), tr=local[lang], a=analysisText[lang], engine=JadagamAnalysis;
+    const w=applyLanguage(lang), tr=local[lang], a=analysisText[lang], engine=JadagamAnalysis, life=lifeText[lang];
     const chartText=chartLabels[lang];
     const signs=tr?tr.signs.split(" "):C.signs, stars=tr?tr.stars.split("|"):C.stars;
     const planet=name=>tr?tr.planets.split(" ")[bodies.indexOf(name)]:name;
@@ -337,6 +342,7 @@
       byId("analyze").setAttribute("aria-expanded","true");
       if(!panel.hasChildNodes()) {
         panel.innerHTML='<section class="section card analysis-result"><h2 id="analysis-title" tabindex="-1">'+escape(a.title)+'</h2><p class="muted">'+escape(a.intro)+'</p>'+
+          '<div id="life-overview" class="life-overview"></div><h3>'+escape(life.planned)+'</h3><p class="muted">'+escape(life.planNote)+'</p>'+
           '<p class="location-confirm">'+escape(a.based+" · "+place+" · "+zone)+'</p>'+
           '<form class="fields" id="analysis-form"><label>'+escape(a.activity)+'<select id="activity">'+
           Object.keys(engine.activities).map(key=>'<option value="'+key+'">'+escape(a[key])+'</option>').join("")+
@@ -353,6 +359,27 @@
           const from=activity==="marriage"?Math.max(clock,+adult):Math.max(clock,+birth);
           const reading=engine.periodWindows(result,activity,from,+horizon);
           const describe=(planetName,signals)=>signals.length?planet(planetName)+" · "+signals.map(([tag])=>a[tag]).join(", "):"";
+          const marriagePeriod=activity==="marriage"?reading:engine.periodWindows(result,"marriage",Math.max(clock,+adult),+horizon);
+          const best=marriagePeriod.strongest, current=engine.currentPeriod(result,activity,clock);
+          const reasons=p=>[describe(p.planet,p.majorSignals),describe(p.subPlanet,p.subSignals)].filter(Boolean).join(" · ");
+          const links={
+            en:["Neither chart shows the Jupiter link checked here.","One chart shows Jupiter connected to the fifth house or its lord, a traditionally supportive family indicator.","Both charts show Jupiter connected to the fifth house or its lord, a repeated traditionally supportive family indicator."],
+            ta:["இங்கு பார்க்கப்பட்ட குரு தொடர்பு இரு கட்டங்களிலும் இல்லை.","ஒரு கட்டத்தில் குரு ஐந்தாம் பாவம் அல்லது அதன் அதிபதியுடன் தொடர்பு கொண்டுள்ளது. இது பாரம்பரியமாக சாதகமான குடும்பச் சுட்டி.","இரு கட்டங்களிலும் குரு ஐந்தாம் பாவம் அல்லது அதன் அதிபதியுடன் தொடர்பு கொண்டுள்ளது. இது மீண்டும் தோன்றும் சாதகமான குடும்பச் சுட்டி."],
+            ml:["ഇവിടെ പരിശോധിച്ച ഗുരു ബന്ധം രണ്ട് ചാർട്ടിലും കാണുന്നില്ല.","ഒരു ചാർട്ടിൽ ഗുരുവിന് അഞ്ചാം ഭാവമോ അതിന്റെ അധിപനുമായോ ബന്ധമുണ്ട്. ഇത് പരമ്പരാഗതമായി കുടുംബത്തിന് അനുകൂല സൂചനയാണ്.","രണ്ട് ചാർട്ടിലും ഗുരുവിന് അഞ്ചാം ഭാവമോ അതിന്റെ അധിപനുമായോ ബന്ധമുണ്ട്. ഇത് ആവർത്തിക്കുന്ന അനുകൂല കുടുംബസൂചനയാണ്."]
+          };
+          const family=engine.familyIndicators(result);
+          const familyRows=family.map(p=>[
+            p.division===1?"D1 · Rasi":"D7 · Saptamsa",signs[p.fifth],planet(p.lord)+" · "+life.inHouse+" "+p.lordHouse,
+            p.jupiterHouse,p.occupants.map(planet).join(", ")||"—"
+          ]);
+          byId("life-overview").innerHTML=
+            '<article class="life-card"><h3>'+escape(life.marriage)+'</h3><strong>'+escape(best?day(best.start)+" – "+day(best.end):a.noPeriod)+'</strong>'+
+            (best?'<p>'+escape(planet(best.planet)+" / "+planet(best.subPlanet))+'</p><p class="muted">'+escape(reasons(best))+'</p>':'')+
+            '<p class="muted">'+escape(life.marriageNote)+'</p></article>'+
+            '<article class="life-card"><h3>'+escape(life.now)+'</h3><strong>'+escape(current?a[activity]+" · "+(current.strong?life.strong:life.neutral):life.noCurrent)+'</strong>'+
+            (current?'<p>'+escape(planet(current.planet)+" / "+planet(current.subPlanet)+" · "+life.until+" "+day(current.end))+'</p><p class="muted">'+escape(reasons(current))+'</p>':'')+'</article>'+
+            '<article class="life-card life-family"><h3>'+escape(life.family)+'</h3><p>'+escape(links[lang][family.filter(p=>p.jupiterLink).length])+'</p><p class="muted">'+escape(life.unknown)+'</p>'+
+            table([w.charts,life.fifth,life.fifthLord,life.jupiter,life.occupants],familyRows)+'</article>';
           const periodRows=reading.windows.map(p=>[
             day(p.start)+" – "+day(p.end),planet(p.planet)+" / "+planet(p.subPlanet),
             [describe(p.planet,p.majorSignals),describe(p.subPlanet,p.subSignals)].filter(Boolean).join(" · ")
